@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAMANOURA İletişim Portalı</title>
+    
+    <!-- GİZLİ PWA AYARLARI -->
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk1BTUFOT1VSQSBJbGV0aXppbSBQb3J0YWzEsSIsCiAgInNob3J0X25hbWUiOiAiTUFNQU5PVVJBIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJ0aGVtZV9jb2xvciI6ICIjMjU2M2ViIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZjhmYWZjIgp9">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --background: #f8fafc;
+            --card: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 2rem 1rem 1.5rem;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .company-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        select, textarea, input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, textarea:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* DİL SEÇİMİ - GÜNCELLENDİ */
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 1rem auto 0;
+            max-width: 400px;
+        }
+
+        .language-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            min-width: 60px;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .language-btn.active {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* GİZLİ ADMIN PANELİ */
+        .admin-panel {
+            display: none;
+            background: #1f2937;
+            color: white;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-radius: 12px;
+        }
+
+        .admin-login {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            background: #374151;
+            color: white;
+        }
+
+        .secret-trigger {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #666;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0.1;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .secret-trigger:hover {
+            opacity: 0.3;
+        }
+
+        .sikayet-item {
+            background: #374151;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+            position: relative;
+        }
+
+        .sikayet-item.okundu {
+            border-left-color: #10b981;
+        }
+
+        .sikayet-item.degerlendirildi {
+            border-left-color: #8b5cf6;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .action-buttons {
+            position: absolute;
+            top: 10px;
+            right: 70px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .read-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .evaluate-btn {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .ip-warning {
+            color: #fbbf24;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .status-bekliyor {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .status-okundu {
+            background: #10b981;
+            color: white;
+        }
+
+        .status-degerlendirildi {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .takip-sayfasi {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .numara-input {
+            width: 100%;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .numara-goster {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 1rem 0;
+        }
+
+        .emoji-durum {
+            font-size: 3rem;
+            margin: 1rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .nav-geri {
+            background: #6b7280;
+            color: white;
+        }
+
+        .nav-geri:hover {
+            background: #4b5563;
+        }
+
+        .nav-takip {
+            background: #2563eb;
+            color: white;
+        }
+
+        .nav-takip:hover {
+            background: #1d4ed8;
+        }
+
+        .admin-menu {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .admin-menu-btn {
+            flex: 1;
+            padding: 0.5rem;
+            background: #374151;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .admin-menu-btn:hover {
+            background: #4b5563;
+        }
+
+        .admin-menu-btn.active {
+            background: var(--primary);
+        }
+
+        .settings-form {
+            background: #374151;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- GİZLİ ADMIN GİRİŞ TETİKLEYİCİSİ -->
+    <button class="secret-trigger" id="secretTrigger" title="4 defa tıkla">🔒</button>
+
+    <!-- ANA SAYFA -->
+    <div id="mainPage">
+        <div class="header">
+            <div class="company-name">MAMANOURA</div>
+            <h1 id="mainTitle">🏢 Communication Portal</h1>
+            <p id="mainSubtitle">Your opinions and suggestions are valuable to us</p>
+            
+            <!-- DİL SEÇİMİ - GÜNCELLENDİ -->
+            <div class="language-selector">
+                <button class="language-btn active" data-lang="en">
+                    <span>🇺🇸</span> EN
+                </button>
+                <button class="language-btn" data-lang="tr">
+                    <span>🇹🇷</span> TR
+                </button>
+                <button class="language-btn" data-lang="bn">
+                    <span>🇧🇩</span> BN
+                </button>
+                <button class="language-btn" data-lang="ur">
+                    <span>🇵🇰</span> UR
+                </button>
+                <button class="language-btn" data-lang="in">
+                    <span>🇮🇳</span> IN
+                </button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="card">
+                <h3 id="selectBranch">Select Branch</h3>
+                <select id="subeSelect">
+                    <option value="" id="branchPlaceholder">Select your branch</option>
+                    <option value="sube1" id="branch1">Branch 1</option>
+                    <option value="sube2" id="branch2">Branch 2</option>
+                    <option value="sube3" id="branch3">Branch 3</option>
+                    <option value="sube4" id="branch4">Branch 4</option>
+                    <option value="sube5" id="branch5">Branch 5</option>
+                    <option value="sube6" id="branch6">Branch 6</option>
+                    <option value="sube7" id="branch7">Branch 7</option>
+                    <option value="sube8" id="branch8">Branch 8</option>
+                    <option value="sube9" id="branch9">Branch 9</option>
+                    <option value="sube10" id="branch10">Branch 10</option>
+                </select>
+            </div>
+
+            <div class="card">
+                <h3 id="selectCategory">Select Topic</h3>
+                <select id="kategoriSelect">
+                    <option value="" id="topicPlaceholder">Select topic</option>
+                    <option value="oneriler" id="topic1">Suggestions</option>
+                    <option value="gorusler" id="topic2">Opinions</option>
+                    <option value="dusunceler" id="topic3">Thoughts</option>
+                    <option value="sikayetler" id="topic4">Complaints</option>
+                </select>
+            </div>
+
+            <div class="card">
+                <h3 id="yourMessage">Your Message</h3>
+                <textarea id="mesaj" placeholder="Write your message here..." rows="5"></textarea>
+            </div>
+
+            <button class="submit-btn" onclick="gonderMesaj()" id="sendButton">📨 Send</button>
+
+            <div class="nav-buttons">
+                <button class="nav-btn nav-takip" onclick="takipSayfasiniAc()" id="trackButton">📋 Track My Message</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAKİP SAYFASI -->
+    <div class="takip-sayfasi" id="takipSayfasi">
+        <div class="header">
+            <div class="company-name">MAMANOURA</div>
+            <h1 id="trackTitle">📋 Message Tracking</h1>
+            <p id="trackSubtitle">Check the status of your message</p>
+            
+            <!-- Dil seçici takip sayfasında da olsun -->
+            <div class="language-selector">
+                <button class="language-btn active" data-lang="en">
+                    <span>🇺🇸</span> EN
+                </button>
+                <button class="language-btn" data-lang="tr">
+                    <span>🇹🇷</span> TR
+                </button>
+                <button class="language-btn" data-lang="bn">
+                    <span>🇧🇩</span> BN
+                </button>
+                <button class="language-btn" data-lang="ur">
+                    <span>🇵🇰</span> UR
+                </button>
+                <button class="language-btn" data-lang="in">
+                    <span>🇮🇳</span> IN
+                </button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="card">
+                <h3 id="enterNumber">Enter Your Message Number</h3>
+                <input type="text" class="numara-input" id="numaraInput" placeholder="Example: 0025" maxlength="4">
+                <button class="submit-btn" onclick="numaraKontrol()" id="searchButton">🔍 Search</button>
+            </div>
+
+            <div id="sonucAlani" style="display: none;">
+                <div class="numara-goster" id="numaraGoster"></div>
+                <div class="emoji-durum" id="emojiDurum">⏳</div>
+                <div id="durumMesaji" style="font-size: 1.2rem; margin: 1rem 0;"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn nav-geri" onclick="anaSayfayaDon()" id="backButton">⬅️ Main Page</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GİZLİ ADMIN PANELİ - TÜRKÇE -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-login" id="adminLogin">
+            <h3>🔐 Yönetici Girişi</h3>
+            <input type="password" class="password-input" id="adminPassword" placeholder="Yönetici şifresi">
+            <button class="submit-btn" onclick="adminGiris()">Giriş Yap</button>
+        </div>
+
+        <div id="adminContent" style="display: none;">
+            <!-- ADMIN MENÜ -->
+            <div class="admin-menu">
+                <button class="admin-menu-btn active" onclick="adminMenuSec('mesajlar')">📨 Mesajlar</button>
+                <button class="admin-menu-btn" onclick="adminMenuSec('ayarlar')">⚙️ Ayarlar</button>
+            </div>
+
+            <!-- MESAJLAR BÖLÜMÜ -->
+            <div id="adminMesajlar">
+                <h3>📊 Gelen Mesajlar (Toplam: <span id="toplamMesaj">0</span>)</h3>
+                <div id="sikayetListesi"></div>
+                <div style="margin-top: 2rem;">
+                    <h4>📡 IP Analizi</h4>
+                    <div id="ipAnaliz"></div>
+                </div>
+            </div>
+
+            <!-- AYARLAR BÖLÜMÜ -->
+            <div id="adminAyarlar" style="display: none;">
+                <h3>⚙️ Yönetici Ayarları</h3>
+                
+                <div class="settings-form">
+                    <h4>🔐 Şifre Değiştir</h4>
+                    <input type="password" id="mevcutSifre" placeholder="Mevcut Şifre">
+                    <input type="password" id="yeniSifre" placeholder="Yeni Şifre">
+                    <input type="password" id="yeniSifreTekrar" placeholder="Yeni Şifre (Tekrar)">
+                    <button class="submit-btn" onclick="sifreDegistir()" style="background: #059669;">Şifreyi Değiştir</button>
+                </div>
+
+                <div class="settings-form">
+                    <h4>🔄 Veri Yönetimi</h4>
+                    <p>Toplam Mesaj: <strong id="toplamMesajSayisi">0</strong></p>
+                    <p>Toplam IP Kaydı: <strong id="toplamIPSayisi">0</strong></p>
+                    <button class="submit-btn" onclick="verileriTemizle()" style="background: #dc2626;">Tüm Verileri Temizle</button>
+                    <small style="color: #fbbf24;">⚠️ Bu işlem geri alınamaz! Tüm mesajlar ve IP kayıtları silinecek.</small>
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="adminCikis()" style="background: #dc2626; margin-top: 1rem;">Çıkış Yap</button>
+        </div>
+    </div>
+
+    <script>
+        // DİL SİSTEMİ - GÜNCELLENDİ
+        const translations = {
+            en: {
+                mainTitle: "🏢 Communication Portal",
+                mainSubtitle: "Your opinions and suggestions are valuable to us",
+                selectBranch: "Select Branch",
+                selectCategory: "Select Topic",
+                yourMessage: "Your Message",
+                sendButton: "📨 Send",
+                trackButton: "📋 Track My Message",
+                trackTitle: "📋 Message Tracking",
+                trackSubtitle: "Check the status of your message",
+                enterNumber: "Enter Your Message Number",
+                searchButton: "🔍 Search",
+                backButton: "⬅️ Main Page",
+                placeholder: "Write your message here...",
+                example: "Example: 0025",
+                successMessage: "✅ Your message has been sent!\n\n📋 Tracking Number: {numara}\n\nYou can track your message status with this number.",
+                evaluated: "Your message has been evaluated!",
+                read: "Your message has been read",
+                waiting: "Your message has not been read yet",
+                invalid: "Invalid number!",
+                // Form options
+                branchPlaceholder: "Select your branch",
+                branch1: "Branch 1",
+                branch2: "Branch 2",
+                branch3: "Branch 3",
+                branch4: "Branch 4",
+                branch5: "Branch 5",
+                branch6: "Branch 6",
+                branch7: "Branch 7",
+                branch8: "Branch 8",
+                branch9: "Branch 9",
+                branch10: "Branch 10",
+                topicPlaceholder: "Select topic",
+                topic1: "Suggestions",
+                topic2: "Opinions",
+                topic3: "Thoughts",
+                topic4: "Complaints"
+            },
+            tr: {
+                mainTitle: "🏢 İletişim Portalı",
+                mainSubtitle: "Görüş ve önerileriniz bizim için değerli",
+                selectBranch: "Şube Seçin",
+                selectCategory: "Konu Seçin", 
+                yourMessage: "Mesajınız",
+                sendButton: "📨 Gönder",
+                trackButton: "📋 Mesajımı Takip Et",
+                trackTitle: "📋 Mesaj Takip",
+                trackSubtitle: "Mesajınızın durumunu öğrenin",
+                enterNumber: "Mesaj Numaranızı Girin",
+                searchButton: "🔍 Sorgula",
+                backButton: "⬅️ Ana Sayfa",
+                placeholder: "Mesajınızı buraya yazın...",
+                example: "Örnek: 0025",
+                successMessage: "✅ Mesajınız iletilmiştir!\n\n📋 Takip Numaranız: {numara}\n\nBu numara ile mesajınızın durumunu takip edebilirsiniz.",
+                evaluated: "Mesajınız değerlendirildi!",
+                read: "Mesajınız okundu",
+                waiting: "Mesajınız henüz okunmadı",
+                invalid: "Geçersiz numara!",
+                // Form options
+                branchPlaceholder: "Şubenizi seçin",
+                branch1: "Şube 1",
+                branch2: "Şube 2",
+                branch3: "Şube 3",
+                branch4: "Şube 4",
+                branch5: "Şube 5",
+                branch6: "Şube 6",
+                branch7: "Şube 7",
+                branch8: "Şube 8",
+                branch9: "Şube 9",
+                branch10: "Şube 10",
+                topicPlaceholder: "Konu seçin",
+                topic1: "Öneriler",
+                topic2: "Görüşler",
+                topic3: "Düşünceler",
+                topic4: "Şikayetler"
+            },
+            bn: {
+                mainTitle: "🏢 যোগাযোগ পোর্টাল",
+                mainSubtitle: "আপনার মতামত এবং পরামর্শ আমাদের জন্য মূল্যবান",
+                selectBranch: "শাখা নির্বাচন করুন",
+                selectCategory: "বিষয় নির্বাচন করুন",
+                yourMessage: "আপনার বার্তা",
+                sendButton: "📨 পাঠান",
+                trackButton: "📋 আমার বার্তা ট্র্যাক করুন",
+                trackTitle: "📋 বার্তা ট্র্যাকিং",
+                trackSubtitle: "আপনার বার্তার অবস্থা পরীক্ষা করুন",
+                enterNumber: "আপনার বার্তা নম্বর লিখুন",
+                searchButton: "🔍 অনুসন্ধান করুন",
+                backButton: "⬅️ মূল পৃষ্ঠা",
+                placeholder: "আপনার বার্তা এখানে লিখুন...",
+                example: "উদাহরণ: 0025",
+                successMessage: "✅ আপনার বার্তা পাঠানো হয়েছে!\n\n📋 ট্র্যাকিং নম্বর: {numara}\n\nআপনি এই নম্বর দিয়ে আপনার বার্তার অবস্থা ট্র্যাক করতে পারেন।",
+                evaluated: "আপনার বার্তা মূল্যায়ন করা হয়েছে!",
+                read: "আপনার বার্তা পড়া হয়েছে",
+                waiting: "আপনার বার্তা এখনো পড়া হয়নি",
+                invalid: "ভুল নম্বর!",
+                // Form options
+                branchPlaceholder: "আপনার শাখা নির্বাচন করুন",
+                branch1: "শাখা ১",
+                branch2: "শাখা ২",
+                branch3: "শাখা ৩",
+                branch4: "শাখা ৪",
+                branch5: "শাখা ৫",
+                branch6: "শাখা ৬",
+                branch7: "শাখা ৭",
+                branch8: "শাখা ৮",
+                branch9: "শাখা ৯",
+                branch10: "শাখা ১০",
+                topicPlaceholder: "বিষয় নির্বাচন করুন",
+                topic1: "পরামর্শ",
+                topic2: "মতামত",
+                topic3: "চিন্তাভাবনা",
+                topic4: "অভিযোগ"
+            },
+            ur: {
+                mainTitle: "🏢 کمیونیکیشن پورٹل", 
+                mainSubtitle: "آپ کے خیالات اور تجاویز ہمارے لیے قیمتی ہیں",
+                selectBranch: "برانچ منتخب کریں",
+                selectCategory: "موضوع منتخب کریں",
+                yourMessage: "آپ کا پیغام",
+                sendButton: "📨 بھیجیں",
+                trackButton: "📋 میرے پیغام کو ٹریک کریں",
+                trackTitle: "📋 میسج ٹریکنگ",
+                trackSubtitle: "اپنے پیغام کی حیثیت چیک کریں", 
+                enterNumber: "اپنا میسج نمبر درج کریں",
+                searchButton: "🔍 تلاش کریں",
+                backButton: "⬅️ مرکزی صفحہ",
+                placeholder: "اپنا پیغام یہاں لکھیں...",
+                example: "مثال: 0025",
+                successMessage: "✅ آپ کا پیغام بھیج دیا گیا ہے!\n\n📋 ٹریکنگ نمبر: {numara}\n\nآپ اس نمبر سے اپنے پیغام کی حیثیت ٹریک کر سکتے ہیں۔",
+                evaluated: "آپ کے پیغام کا جائزہ لیا گیا ہے!",
+                read: "آپ کا پیغام پڑھا گیا ہے",
+                waiting: "آپ کا پیغام ابھی تک نہیں پڑھا گیا ہے",
+                invalid: "غلط نمبر!",
+                // Form options
+                branchPlaceholder: "اپنی برانچ منتخب کریں",
+                branch1: "برانچ 1",
+                branch2: "برانچ 2",
+                branch3: "برانچ 3",
+                branch4: "برانچ 4",
+                branch5: "برانچ 5",
+                branch6: "برانچ 6",
+                branch7: "برانچ 7",
+                branch8: "برانچ 8",
+                branch9: "برانچ 9",
+                branch10: "برانچ 10",
+                topicPlaceholder: "موضوع منتخب کریں",
+                topic1: "تجاویز",
+                topic2: "آراء",
+                topic3: "خیالات",
+                topic4: "شکایات"
+            },
+            in: {
+                mainTitle: "🏢 संचार पोर्टल",
+                mainSubtitle: "आपके विचार और सुझाव हमारे लिए मूल्यवान हैं",
+                selectBranch: "शाखा चुनें",
+                selectCategory: "विषय चुनें",
+                yourMessage: "आपका संदेश",
+                sendButton: "📨 भेजें", 
+                trackButton: "📋 मेरा संदेश ट्रैक करें",
+                trackTitle: "📋 संदेश ट्रैकिंग",
+                trackSubtitle: "अपने संदेश की स्थिति जांचें",
+                enterNumber: "अपना संदेश नंबर दर्ज करें",
+                searchButton: "🔍 खोजें",
+                backButton: "⬅️ मुख्य पृष्ठ",
+                placeholder: "अपना संदेश यहाँ लिखें...",
+                example: "उदाहरण: 0025",
+                successMessage: "✅ आपका संदेश भेज दिया गया है!\n\n📋 ट्रैकिंग नंबर: {numara}\n\nआप इस नंबर से अपने संदेश की स्थिति ट्रैक कर सकते हैं।",
+                evaluated: "आपके संदेश का मूल्यांकन किया गया है!",
+                read: "आपका संदेश पढ़ा गया है",
+                waiting: "आपका संदेश अभी तक नहीं पढ़ा गया है", 
+                invalid: "अमान्य नंबर!",
+                // Form options
+                branchPlaceholder: "अपनी शाखा चुनें",
+                branch1: "शाखा 1",
+                branch2: "शाखा 2",
+                branch3: "शाखा 3",
+                branch4: "शाखा 4",
+                branch5: "शाखा 5",
+                branch6: "शाखा 6",
+                branch7: "शाखा 7",
+                branch8: "शाखा 8",
+                branch9: "शाखा 9",
+                branch10: "शाखा 10",
+                topicPlaceholder: "विषय चुनें",
+                topic1: "सुझाव",
+                topic2: "विचार",
+                topic3: "विचार",
+                topic4: "शिकायतें"
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        // DİL DEĞİŞTİRME - GÜNCELLENDİ
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Butonları güncelle
+            document.querySelectorAll('.language-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Tüm metinleri güncelle
+            updateAllTexts();
+        }
+
+        // TÜM METİNLERİ GÜNCELLE
+        function updateAllTexts() {
+            const t = translations[currentLanguage];
+            
+            // Ana sayfa metinleri
+            document.getElementById('mainTitle').textContent = t.mainTitle;
+            document.getElementById('mainSubtitle').textContent = t.mainSubtitle;
+            document.getElementById('selectBranch').textContent = t.selectBranch;
+            document.getElementById('selectCategory').textContent = t.selectCategory;
+            document.getElementById('yourMessage').textContent = t.yourMessage;
+            document.getElementById('sendButton').textContent = t.sendButton;
+            document.getElementById('trackButton').textContent = t.trackButton;
+            
+            // Takip sayfası metinleri
+            document.getElementById('trackTitle').textContent = t.trackTitle;
+            document.getElementById('trackSubtitle').textContent = t.trackSubtitle;
+            document.getElementById('enterNumber').textContent = t.enterNumber;
+            document.getElementById('searchButton').textContent = t.searchButton;
+            document.getElementById('backButton').textContent = t.backButton;
+            
+            // Placeholder'ları güncelle
+            document.getElementById('mesaj').placeholder = t.placeholder;
+            document.getElementById('numaraInput').placeholder = t.example;
+            
+            // Form seçeneklerini güncelle
+            document.getElementById('branchPlaceholder').textContent = t.branchPlaceholder;
+            for (let i = 1; i <= 10; i++) {
+                document.getElementById(`branch${i}`).textContent = t[`branch${i}`];
+            }
+            
+            document.getElementById('topicPlaceholder').textContent = t.topicPlaceholder;
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`topic${i}`).textContent = t[`topic${i}`];
+            }
+        }
+
+        // DİL BUTONLARINI AYARLA
+        document.querySelectorAll('.language-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                changeLanguage(this.dataset.lang);
+            });
+        });
+
+        // VERİ DEPOSU
+        let tumMesajlar = JSON.parse(localStorage.getItem('sirketMesajlar')) || [];
+        let ipSayac = JSON.parse(localStorage.getItem('ipSayac')) || {};
+        
+        // ŞİFRE YÖNETİMİ - GÜNCELLENDİ
+        let adminSifre = localStorage.getItem('adminSifre') || '112358';
+        
+        let clickCount = 0;
+        let lastClickTime = 0;
+
+        // MESAJ GÖNDER (Dil desteği ile)
+        async function gonderMesaj() {
+            const sube = document.getElementById('subeSelect').value;
+            const kategori = document.getElementById('kategoriSelect').value;
+            const mesaj = document.getElementById('mesaj').value;
+
+            if (!sube || !kategori || !mesaj) {
+                const t = translations[currentLanguage];
+                let errorMessage = '';
+                if (currentLanguage === 'tr') errorMessage = 'Lütfen tüm alanları doldurun!';
+                else if (currentLanguage === 'en') errorMessage = 'Please fill all fields!';
+                else if (currentLanguage === 'bn') errorMessage = 'দয়া করে সমস্ত ফিল্ড পূরণ করুন!';
+                else if (currentLanguage === 'ur') errorMessage = 'براہ کرم تمام فیلڈز بھریں!';
+                else errorMessage = 'कृपया सभी फ़ील्ड भरें!';
+                
+                alert(errorMessage);
+                return;
+            }
+
+            const gizliIP = await gizliIPAl();
+            ipSayac[gizliIP] = (ipSayac[gizliIP] || 0) + 1;
+            const mesajNo = String(tumMesajlar.length + 1).padStart(4, '0');
+
+            const yeniMesaj = {
+                id: Date.now(),
+                mesajNo: mesajNo,
+                sube: document.getElementById('subeSelect').options[document.getElementById('subeSelect').selectedIndex].text,
+                kategori: kategori,
+                mesaj: mesaj,
+                ip: gizliIP,
+                tarih: new Date().toLocaleString('tr-TR'),
+                ipSayisi: ipSayac[gizliIP],
+                durum: 'bekliyor',
+                durumTarihi: null,
+                dil: currentLanguage
+            };
+
+            tumMesajlar.push(yeniMesaj);
+            localStorage.setItem('sirketMesajlar', JSON.stringify(tumMesajlar));
+            localStorage.setItem('ipSayac', JSON.stringify(ipSayac));
+
+            // Dil'e göre başarı mesajı
+            const t = translations[currentLanguage];
+            alert(t.successMessage.replace('{numara}', mesajNo));
+
+            document.getElementById('subeSelect').value = '';
+            document.getElementById('kategoriSelect').value = '';
+            document.getElementById('mesaj').value = '';
+        }
+
+        // NUMARA KONTROL (Dil desteği ile)
+        function numaraKontrol() {
+            const numara = document.getElementById('numaraInput').value.trim();
+            const mesaj = tumMesajlar.find(m => m.mesajNo === numara);
+            
+            document.getElementById('numaraGoster').textContent = numara;
+            document.getElementById('sonucAlani').style.display = 'block';
+            
+            const t = translations[currentLanguage];
+            
+            if (mesaj) {
+                if (mesaj.durum === 'degerlendirildi') {
+                    document.getElementById('emojiDurum').textContent = '✅';
+                    document.getElementById('durumMesaji').innerHTML = `
+                        <div style="color: #10b981;">
+                            <strong>${t.evaluated}</strong><br>
+                            <small>${currentLanguage === 'tr' ? 'Değerlendirme: ' : 
+                                     currentLanguage === 'en' ? 'Evaluation: ' :
+                                     currentLanguage === 'bn' ? 'মূল্যায়ন: ' :
+                                     currentLanguage === 'ur' ? 'جائزہ: ' : 'मूल्यांकन: '}${mesaj.durumTarihi}</small>
+                        </div>
+                    `;
+                } else if (mesaj.durum === 'okundu') {
+                    document.getElementById('emojiDurum').textContent = '👁️';
+                    document.getElementById('durumMesaji').innerHTML = `
+                        <div style="color: #f59e0b;">
+                            <strong>${t.read}</strong><br>
+                            <small>${currentLanguage === 'tr' ? 'Okunma: ' : 
+                                     currentLanguage === 'en' ? 'Read: ' :
+                                     currentLanguage === 'bn' ? 'পড়া: ' :
+                                     currentLanguage === 'ur' ? 'پڑھا گیا: ' : 'पढ़ा गया: '}${mesaj.durumTarihi}</small>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('emojiDurum').textContent = '⏳';
+                    document.getElementById('durumMesaji').innerHTML = `
+                        <div style="color: #6b7280;">
+                            <strong>${t.waiting}</strong><br>
+                            <small>${currentLanguage === 'tr' ? 'En kısa sürede değerlendirilecektir' : 
+                                     currentLanguage === 'en' ? 'It will be evaluated as soon as possible' :
+                                     currentLanguage === 'bn' ? 'যত তাড়াতাড়ি সম্ভব মূল্যায়ন করা হবে' :
+                                     currentLanguage === 'ur' ? 'جتنی جلدی ممکن ہو جائزہ لیا جائے گا' : 'जितनी जल्दी हो सके इसका मूल्यांकन किया जाएगा'}</small>
+                        </div>
+                    `;
+                }
+            } else {
+                document.getElementById('emojiDurum').textContent = '❌';
+                document.getElementById('durumMesaji').innerHTML = `
+                    <div style="color: #dc2626;">
+                        <strong>${t.invalid}</strong><br>
+                        <small>${currentLanguage === 'tr' ? 'Lütfen doğru numarayı girdiğinizden emin olun' : 
+                                 currentLanguage === 'en' ? 'Please make sure you entered the correct number' :
+                                 currentLanguage === 'bn' ? 'দয়া করে নিশ্চিত হন যে আপনি সঠিক নম্বরটি লিখেছেন' :
+                                 currentLanguage === 'ur' ? 'براہ کرم یقینی بنائیں کہ آپ نے صحیح نمبر درج کیا ہے' : 'कृपया सुनिश्चित करें कि आपने सही नंबर दर्ज किया है'}</small>
+                    </div>
+                `;
+            }
+        }
+
+        // DİĞER FONKSİYONLAR
+        function takipSayfasiniAc() {
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('takipSayfasi').style.display = 'block';
+            document.getElementById('numaraInput').value = '';
+            document.getElementById('sonucAlani').style.display = 'none';
+        }
+
+        function anaSayfayaDon() {
+            document.getElementById('takipSayfasi').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+        }
+
+        // ADMIN FONKSİYONLARI - TÜRKÇE
+        function adminMenuSec(menu) {
+            document.querySelectorAll('.admin-menu-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            if (menu === 'mesajlar') {
+                document.getElementById('adminMesajlar').style.display = 'block';
+                document.getElementById('adminAyarlar').style.display = 'none';
+            } else if (menu === 'ayarlar') {
+                document.getElementById('adminMesajlar').style.display = 'none';
+                document.getElementById('adminAyarlar').style.display = 'block';
+                ayarlarSayfasiniGuncelle();
+            }
+        }
+
+        function ayarlarSayfasiniGuncelle() {
+            document.getElementById('toplamMesajSayisi').textContent = tumMesajlar.length;
+            document.getElementById('toplamIPSayisi').textContent = Object.keys(ipSayac).length;
+            document.getElementById('mevcutSifre').value = '';
+            document.getElementById('yeniSifre').value = '';
+            document.getElementById('yeniSifreTekrar').value = '';
+        }
+
+        function sifreDegistir() {
+            const mevcutSifre = document.getElementById('mevcutSifre').value;
+            const yeniSifre = document.getElementById('yeniSifre').value;
+            const yeniSifreTekrar = document.getElementById('yeniSifreTekrar').value;
+
+            if (!mevcutSifre || !yeniSifre || !yeniSifreTekrar) {
+                alert('❌ Lütfen tüm alanları doldurun!');
+                return;
+            }
+            if (mevcutSifre !== adminSifre) {
+                alert('❌ Mevcut şifre hatalı!');
+                return;
+            }
+            if (yeniSifre !== yeniSifreTekrar) {
+                alert('❌ Yeni şifreler uyuşmuyor!');
+                return;
+            }
+            if (yeniSifre.length < 4) {
+                alert('❌ Yeni şifre en az 4 karakter olmalı!');
+                return;
+            }
+
+            adminSifre = yeniSifre;
+            localStorage.setItem('adminSifre', adminSifre);
+            alert('✅ Şifre başarıyla değiştirildi!');
+            ayarlarSayfasiniGuncelle();
+        }
+
+        function verileriTemizle() {
+            if (confirm('🚨 TÜM VERİLER SİLİNECEK!\n\n• Tüm mesajlar\n• Tüm IP kayıtları\n• Takip numaraları\n\nBu işlem geri alınamaz!\n\nEmin misiniz?')) {
+                tumMesajlar = [];
+                ipSayac = {};
+                localStorage.removeItem('sirketMesajlar');
+                localStorage.removeItem('ipSayac');
+                alert('✅ Tüm veriler temizlendi!');
+                ayarlarSayfasiniGuncelle();
+                adminPanelGuncelle();
+            }
+        }
+
+        async function gizliIPAl() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                return data.ip;
+            } catch (error) {
+                return 'IP_Alınamadı_' + Math.random().toString(36).substr(2, 9);
+            }
+        }
+
+        document.getElementById('secretTrigger').addEventListener('click', function() {
+            const now = Date.now();
+            if (now - lastClickTime > 3000) clickCount = 0;
+            clickCount++;
+            lastClickTime = now;
+            
+            if (clickCount === 4) {
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('mainPage').style.display = 'none';
+                document.getElementById('takipSayfasi').style.display = 'none';
+                clickCount = 0;
+                document.getElementById('adminLogin').style.display = 'block';
+                document.getElementById('adminContent').style.display = 'none';
+                // Admin panele geçince dil seçiciyi gizle
+                document.querySelectorAll('.language-selector').forEach(el => {
+                    el.style.display = 'none';
+                });
+            }
+        });
+
+        function adminGiris() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === adminSifre) {
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+                adminPanelGuncelle();
+            } else {
+                alert('❌ Hatalı şifre!');
+            }
+        }
+
+        function mesajDurumGuncelle(id, yeniDurum) {
+            const mesaj = tumMesajlar.find(m => m.id === id);
+            if (mesaj) {
+                mesaj.durum = yeniDurum;
+                mesaj.durumTarihi = new Date().toLocaleString('tr-TR');
+                localStorage.setItem('sirketMesajlar', JSON.stringify(tumMesajlar));
+                adminPanelGuncelle();
+            }
+        }
+
+        function mesajiSil(id) {
+            if (confirm('Bu mesajı silmek istediğinizden emin misiniz?')) {
+                tumMesajlar = tumMesajlar.filter(m => m.id !== id);
+                localStorage.setItem('sirketMesajlar', JSON.stringify(tumMesajlar));
+                adminPanelGuncelle();
+            }
+        }
+
+        function adminPanelGuncelle() {
+            const liste = document.getElementById('sikayetListesi');
+            const analiz = document.getElementById('ipAnaliz');
+            const toplam = document.getElementById('toplamMesaj');
+            
+            toplam.textContent = tumMesajlar.length;
+
+            if (tumMesajlar.length === 0) {
+                liste.innerHTML = '<p>Henüz mesaj bulunmuyor.</p>';
+            } else {
+                liste.innerHTML = '';
+                tumMesajlar.reverse().forEach(mesaj => {
+                    let durumBadge, durumClass;
+                    if (mesaj.durum === 'degerlendirildi') {
+                        durumBadge = `<span class="status-badge status-degerlendirildi">✅ Değerlendirildi</span>`;
+                        durumClass = 'degerlendirildi';
+                    } else if (mesaj.durum === 'okundu') {
+                        durumBadge = `<span class="status-badge status-okundu">👁️ Okundu</span>`;
+                        durumClass = 'okundu';
+                    } else {
+                        durumBadge = `<span class="status-badge status-bekliyor">⏳ Bekliyor</span>`;
+                        durumClass = '';
+                    }
+                    
+                    const dilIkon = mesaj.dil === 'tr' ? '🇹🇷' : mesaj.dil === 'en' ? '🇺🇸' : mesaj.dil === 'bn' ? '🇧🇩' : mesaj.dil === 'ur' ? '🇵🇰' : '🇮🇳';
+                    const ipUyari = mesaj.ipSayisi > 1 ? `<div class="ip-warning">⚠️ Bu IP'den ${mesaj.ipSayisi} mesaj var</div>` : '';
+                    const actionButtons = mesaj.durum !== 'degerlendirildi' ? `<div class="action-buttons">${mesaj.durum === 'bekliyor' ? `<button class="read-btn" onclick="mesajDurumGuncelle(${mesaj.id}, 'okundu')">👁️ Okundu</button>` : ''}<button class="evaluate-btn" onclick="mesajDurumGuncelle(${mesaj.id}, 'degerlendirildi')">✅ Değerlendir</button></div>` : '';
+                    
+                    liste.innerHTML += `<div class="sikayet-item ${durumClass}"><button class="delete-btn" onclick="mesajiSil(${mesaj.id})">🗑️ Sil</button>${actionButtons}<strong>${mesaj.sube}</strong> - ${mesaj.kategori} ${dilIkon} ${durumBadge}<div style="margin: 0.5rem 0; color: #d1d5db;">${mesaj.mesaj}</div><small>Numara: ${mesaj.mesajNo} | Tarih: ${mesaj.tarih} | IP: ${mesaj.ip}</small>${mesaj.durumTarihi ? `<br><small style="color: #10b981;">${mesaj.durum === 'degerlendirildi' ? 'Değerlendirme' : 'Okunma'}: ${mesaj.durumTarihi}</small>` : ''}${ipUyari}</div>`;
+                });
+            }
+
+            analiz.innerHTML = '';
+            Object.entries(ipSayac).forEach(([ip, sayi]) => {
+                const uyari = sayi > 3 ? '🚩 ŞÜPHELİ!' : sayi > 1 ? '⚠️ Dikkat' : '✅ Normal';
+                const renk = sayi > 3 ? '#ef4444' : sayi > 1 ? '#f59e0b' : '#10b981';
+                analiz.innerHTML += `<div style="margin: 0.5rem 0; padding: 0.5rem; background: #4b5563; border-radius: 5px;">📡 ${ip} <span style="color: ${renk}; font-weight: bold;">${sayi} mesaj - ${uyari}</span></div>`;
+            });
+        }
+
+        function adminCikis() {
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+            document.getElementById('adminPassword').value = '';
+            // Ana sayfaya dönünce dil seçiciyi tekrar göster
+            document.querySelectorAll('.language-selector').forEach(el => {
+                el.style.display = 'flex';
+            });
+        }
+
+        // SAYFA YÜKLENİNCE
+        window.addEventListener('load', function() {
+            // İngilizce olarak başlat
+            changeLanguage('en');
+            
+            if (tumMesajlar.length === 0) {
+                const testMesajlar = [
+                    {
+                        id: 1,
+                        mesajNo: '0001',
+                        sube: 'Branch 1',
+                        kategori: 'sikayetler',
+                        mesaj: 'The cafeteria menu could be more varied.',
+                        ip: '192.168.1.100',
+                        tarih: '30.11.2024, 10:00:00',
+                        ipSayisi: 1,
+                        durum: 'bekliyor',
+                        durumTarihi: null,
+                        dil: 'en'
+                    }
+                ];
+                tumMesajlar = testMesajlar;
+                localStorage.setItem('sirketMesajlar', JSON.stringify(tumMesajlar));
+                ipSayac = {'192.168.1.100': 1};
+                localStorage.setItem('ipSayac', JSON.stringify(ipSayac));
+            }
+        });
+    </script>
+</body>
+</html>
